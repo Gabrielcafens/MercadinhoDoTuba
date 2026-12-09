@@ -1,4 +1,4 @@
-/*'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { Table, TableBody, TableCell, TableHeader, TableRow } from '@/components/ui/table';
@@ -26,7 +26,6 @@ const EstoquePage = () => {
   const [estoqueSelecionado, setEstoqueSelecionado] = useState<Estoque | null>(null);
   const [novaQuantidade, setNovaQuantidade] = useState<number>(0);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [paginaAtual, setPaginaAtual] = useState(1);
   const itensPorPagina = 6;
   const [sortField, setSortField] = useState<keyof Produto>('nome');
@@ -113,7 +112,6 @@ const EstoquePage = () => {
 
       if (response.ok) {
         fetchEstoque();
-        setIsDeleteDialogOpen(false);
       } else {
         console.error('Erro ao excluir estoque:', await response.json());
       }
@@ -162,7 +160,7 @@ const EstoquePage = () => {
                 />
                 <DialogFooter>
                   <Button className="bg-red-500 text-neutral-0 hover:bg-red-600 hover:text-neutral-0" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancelar</Button>
-                  <Button className="bg-primary-4 text-neutral-0 hover:bg-primary-5 hover:text-neutral-1" onClick={() => alterarQuantidade({ id: estoqueSelecionado?.produto_id!, novoProdutoId: estoqueSelecionado?.produto_id!, novaQuantidade })}>Confirmar</Button>
+                  <Button className="bg-primary-4 text-neutral-0 hover:bg-primary-5 hover:text-neutral-1" onClick={() => alterarQuantidade({ id: item.produto_id, novoProdutoId: item.produto_id, novaQuantidade })}>Confirmar</Button>
                 </DialogFooter>
               </DialogContent>
             </Dialog>
@@ -235,7 +233,7 @@ const EstoquePage = () => {
                       />
                       <DialogFooter>
                         <Button className="bg-red-500 text-neutral-0 hover:bg-red-600 hover:text-neutral-0" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancelar</Button>
-                        <Button className="bg-primary-4 text-neutral-0 hover:bg-primary-5 hover:text-neutral-1" onClick={() => alterarQuantidade({ id: estoqueSelecionado?.produto_id!, novoProdutoId: estoqueSelecionado?.produto_id!, novaQuantidade })}>Confirmar</Button>
+                        <Button className="bg-primary-4 text-neutral-0 hover:bg-primary-5 hover:text-neutral-1" onClick={() => alterarQuantidade({ id: item.produto_id, novoProdutoId: item.produto_id, novaQuantidade })}>Confirmar</Button>
                       </DialogFooter>
                     </DialogContent>
                   </Dialog>
@@ -274,7 +272,8 @@ const EstoquePage = () => {
   return (
     <div className="p-4">
       <h1 className="text-2xl font-bold mb-4">Estoque</h1>
-      {window.innerWidth < 768 ? renderMobileTable() : renderDesktopTable()}
+      <div className="md:hidden">{renderMobileTable()}</div>
+      <div className="hidden md:block">{renderDesktopTable()}</div>
       <Pagination
         currentPage={paginaAtual}
         totalPages={totalPaginas}
@@ -284,4 +283,4 @@ const EstoquePage = () => {
   );
 };
 
-export default EstoquePage;*/
+export default EstoquePage;
